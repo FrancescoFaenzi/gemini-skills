@@ -1,0 +1,87 @@
+name: Validate Gemini Skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate structure, frontmatter, denylist, and secrets
+        run: |
+          python3 - <<'EOF'
+          import pathlib, re, sys
+
+          errors = []
+          excluded = {"github-skill-sync"}
+          secret_patterns = [
+              ("GitHub PAT", re.compile(r"github_pat_[A-Za-z0-9_]{20,}")),
+              ("GitHub token", re.compile(r"gh[pousr]_[A-Za-z0-9]{30,}")),
+              ("Google API key", re.compile(r"AIza[0-9A-Za-z\-_]{30,}")),
+              ("AWS access key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
+              ("Private key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
+              ("Private Drive URL", re.compile(r"drive\.google\.com/drive/(?:u/\d+/)?folders/[A-Za-z0-9_-]{15,}")),
+          ]
+
+          root = pathlib.Path(".")
+          readme = root / "README.md"
+          if readme.exists():
+              readme_text = readme.read_text(encoding="utf-8", errors="ignore")
+              if re.search(r"\bgithub-skill-sync\b", readme_text, re.I):
+                  errors.append("DENYLIST VIOLATION: README.md mentions private skill 'github-skill-sync'")
+
+          skill_dirs = sorted(
+              p for p in root.iterdir()
+              if p.is_dir() and not p.name.startswith(".") and not p.name.startswith("_")
+          )
+
+          for d in skill_dirs:
+              if d.name.lower() in excluded:
+                  errors.append(f"DENYLIST VIOLATION: private skill '{d.name}' must not be published")
+                  continue
+              md = d / "SKILL.md"
+              if not md.exists():
+                  errors.append(f"{d.name}: missing SKILL.md")
+                  continue
+              text = md.read_text(encoding="utf-8")
+              m = re.match(r"^---\r?\n(.*?)\r?\n---\r?\n", text, re.S)
+              if not m:
+                  errors.append(f"{d.name}/SKILL.md: missing YAML frontmatter block")
+                  continue
+              fm = m.group(1)
+              name_match = re.search(r"^name:\s*['\"]?([^'\"\r\n]+)['\"]?\s*$", fm, re.M)
+              if not name_match:
+                  errors.append(f"{d.name}/SKILL.md: missing 'name' field")
+              elif name_match.group(1).strip() != d.name:
+                  errors.append(f"{d.name}/SKILL.md: frontmatter name '{name_match.group(1).strip()}' != folder '{d.name}'")
+              if not re.search(r"^description:\s*\S+", fm, re.M):
+                  errors.append(f"{d.name}/SKILL.md: missing 'description' field")
+              if "/help" not in text:
+                  print(f"WARN: {d.name}/SKILL.md has no '/help' handler")
+
+          text_exts = {".md", ".txt", ".json", ".yml", ".yaml", ".py", ".js", ".sh"}
+          for f in root.rglob("*"):
+              if not f.is_file() or ".git" in f.parts or f.suffix.lower() not in text_exts:
+                  continue
+              if f.as_posix() == ".github/workflows/validate-skills.yml":
+                  continue
+              content = f.read_text(encoding="utf-8", errors="ignore")
+              for label, rx in secret_patterns:
+                  if rx.search(content):
+                      errors.append(f"SECRET SCAN HIT: {f.as_posix()} matched {label}")
+
+          if errors:
+              for e in errors:
+                  print("ERROR:", e)
+              sys.exit(1)
+          print(f"OK: validated {len(skill_dirs)} public skill directories.")
+          EOF

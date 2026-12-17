@@ -6,13 +6,13 @@ A curated library of modular custom skills for **Google Gemini** and **Google An
 
 ```text
 gemini-skills/
-├── .github/workflows/validate-skills.yml   # Automated frontmatter, denylist & secret checks
-├── LICENSE                                 # MIT License
-├── README.md                               # Auto-maintained skills catalog
+├── .github/workflows/validate-skills.yml # Automated frontmatter, denylist & secret checks
+├── LICENSE # MIT License
+├── README.md # Auto-maintained skills catalog
 └── <skill-name>/
-    ├── SKILL.md                            # YAML frontmatter + execution instructions
-    ├── references/                         # Optional rubrics, schemas, taxonomies
-    └── assets/                             # Optional visual guides or templates
+ ├── SKILL.md # YAML frontmatter + execution instructions
+ ├── references/ # Optional rubrics, schemas, taxonomies
+ └── assets/ # Optional visual guides or templates
 ```
 
 ## Quick Usage
@@ -20,7 +20,7 @@ gemini-skills/
 - **Invoke a skill:** Call by slash trigger (e.g., `/super-conclave <topic>`, `/red-team <proposal>`) or natural language.
 - **Built-in Man Page (`/help`):** Append `/help` to any supported skill (e.g., `/super-conclave /help`, `/find /help`, `/deep-truth /help`) to print a structured Unix-style reference card without executing the workflow.
 
-## Published Skills Catalog (43)
+## Published Skills Catalog (44)
 
 | Skill Name | Slash Trigger(s) | Category | Summary |
 | :--- | :--- | :--- | :--- |
@@ -66,6 +66,7 @@ gemini-skills/
 | `super-analyst` | `/super-analyst` | Analysis & Data | 9-section strategic, financial, contrarian, and multi-horizon analysis. |
 | `super-conclave` | `/super-conclave` | Strategy & Panels | Silent adversarial multi-expert conclave with Reasoning Audit Trail. |
 | `systems-thinking` | `/systems-thinking` | Analysis & Data | 17-rule stock-and-flow and feedback-loop root-cause diagnosis. |
+| `venables-lens` | `/venables-lens` | Strategy & Panels | Risk Capitalist CISO lens for critiques, board briefs, vendor interrogation, and essays. |
 | `write-like-francesco` | `/write-like-francesco` | Content & Voice | Authoritative executive cybersecurity, resiliency, and AI risk writing. |
 
 *(Rows are synchronized dynamically to reflect only currently published skills.)*

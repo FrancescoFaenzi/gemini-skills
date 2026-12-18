@@ -10,9 +10,9 @@ gemini-skills/
 ├── LICENSE # MIT License
 ├── README.md # Auto-maintained skills catalog
 └── <skill-name>/
- ├── SKILL.md # YAML frontmatter + execution instructions
- ├── references/ # Optional rubrics, schemas, taxonomies
- └── assets/ # Optional visual guides or templates
+    ├── SKILL.md # YAML frontmatter + execution instructions
+    ├── references/ # Optional rubrics, schemas, taxonomies
+    └── assets/ # Optional visual guides or templates
 ```
 
 ## Quick Usage
@@ -39,7 +39,7 @@ gemini-skills/
 | `diorama-giant-hand-v2` | `/diorama-giant-hand-v2` | Media Generation | Interactive 4-beat 9:16 miniature diorama video prompt compiler. |
 | `doctor` | `/doctor` | Session Control | Diagnoses prompt/code ambiguities, missing variables, and contradictions. |
 | `dream-consolidate` | `/dream`, `/flush` | Session Control | Deduplicates session knowledge, design patterns, rules, and open threads. |
-| `fact-check` | `/fact-check` | Forensic Audit | Primary-source verification of claims, tickers, filings, and statistics. |
+| `fact-check` | `/fact-check` | Forensic Audit | Primary-source verification of claims, tickers, filings, documents, and media with SIFT provenance, evidence trails, and opt-in editorial protocols. |
 | `focus-my-energy` | `/focus-my-energy` | Productivity | Matches tasks to cognitive energy level and chronotype rhythms. |
 | `forced-cot` | `/force-cot`, `/effort` | Session Control | Enforces a visible 4-phase `<thinking>` chain before output. |
 | `game-theory-strategist` | `/game-theory-strategist` | Strategy & Panels | Payoff matrices, move trees, equilibria, screening menus, and mechanisms. |

@@ -10,9 +10,9 @@ gemini-skills/
 ├── LICENSE # MIT License
 ├── README.md # Auto-maintained skills catalog
 └── <skill-name>/
- ├── SKILL.md # YAML frontmatter + execution instructions
- ├── references/ # Optional rubrics, schemas, taxonomies
- └── assets/ # Optional visual guides or templates
+    ├── SKILL.md # YAML frontmatter + execution instructions
+    ├── references/ # Optional rubrics, schemas, taxonomies
+    └── assets/ # Optional visual guides or templates
 ```
 
 ## Quick Usage
@@ -20,7 +20,7 @@ gemini-skills/
 - **Invoke a skill:** Call by slash trigger (e.g., `/super-conclave <topic>`, `/red-team <proposal>`) or natural language.
 - **Built-in Man Page (`/help`):** Append `/help` to any supported skill (e.g., `/super-conclave /help`, `/find /help`, `/deep-truth /help`) to print a structured Unix-style reference card without executing the workflow.
 
-## Published Skills Catalog (44)
+## Published Skills Catalog (46)
 
 | Skill Name | Slash Trigger(s) | Category | Summary |
 | :--- | :--- | :--- | :--- |
@@ -30,6 +30,7 @@ gemini-skills/
 | `clean-state` | `/new`, `/clear`, `/clean-state` | Session Control | Closes the current task and initializes a clean workspace barrier. |
 | `committee` | `/committee` | Strategy & Panels | Convenes a 4-role virtual committee before issuing a verdict. |
 | `context-audit-trail` | `/context`, `/status`, `/audit` | Session Control | Audits active assumptions, ingested context, blockers, and scope creep. |
+| `corporate-satire-writer` | `/corporate-satire-writer` | Content & Voice | Deadpan satirical corporate confession X threads, isolated-register replies, and visual briefs. |
 | `cybersecurity-problem` | `/cybersecurity-problem` | Cybersecurity | Diagnoses IT/OT/regulatory security problems with trade-off roadmaps. |
 | `data-to-story` | `/data-to-story` | Analysis & Data | Uncovers ranked anomalies, deep-dive narrative, and charts from tabular data. |
 | `deep-truth-audit` | `/deep-truth` | Forensic Audit | 8-step epistemic, incentive, steel-man, and Bayesian truth audit. |
@@ -49,6 +50,7 @@ gemini-skills/
 | `image-style-extract` | `/image-style-extract` | Media Generation | Extracts content-agnostic Style DNA JSON from reference images. |
 | `incident-analysis-start` | `/incident-analysis-start` | Cybersecurity | Structured cyber/BCP post-mortem dossier with regulatory clocks. |
 | `knowledge-graph` | `/knowledge-graph`, `/kg` | Analysis & Data | 4-layer causal distillation packaged as an interactive Graphviz HTML viewer. |
+| `lateral-thinking` | `/lateral-thinking` | Strategy & Panels | Edward de Bono provocations (Po), cross-domain synthesis, and reframing. |
 | `match-my-writing-style` | `/match-my-writing-style` | Content & Voice | Builds and applies a persistent Voice Card across writing channels. |
 | `minimal` | `/minimal` | Session Control | Switches output to ultra-dense tables, code, and bullets. |
 | `minimal-no` | `/minimal-no` | Session Control | Restores natural, conversational, explanatory prose. |

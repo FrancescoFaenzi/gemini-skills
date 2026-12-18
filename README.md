@@ -10,9 +10,9 @@ gemini-skills/
 ├── LICENSE # MIT License
 ├── README.md # Auto-maintained skills catalog
 └── <skill-name>/
-    ├── SKILL.md # YAML frontmatter + execution instructions
-    ├── references/ # Optional rubrics, schemas, taxonomies
-    └── assets/ # Optional visual guides or templates
+ ├── SKILL.md # YAML frontmatter + execution instructions
+ ├── references/ # Optional rubrics, schemas, taxonomies
+ └── assets/ # Optional visual guides or templates
 ```
 
 ## Quick Usage
@@ -20,7 +20,7 @@ gemini-skills/
 - **Invoke a skill:** Call by slash trigger (e.g., `/super-conclave <topic>`, `/red-team <proposal>`) or natural language.
 - **Built-in Man Page (`/help`):** Append `/help` to any supported skill (e.g., `/super-conclave /help`, `/find /help`, `/deep-truth /help`) to print a structured Unix-style reference card without executing the workflow.
 
-## Published Skills Catalog (47)
+## Published Skills Catalog (48)
 
 | Skill Name | Slash Trigger(s) | Category | Summary |
 | :--- | :--- | :--- | :--- |
@@ -64,6 +64,7 @@ gemini-skills/
 | `red-team` | `/critic`, `/red-team` | Strategy & Panels | Technical, logical, scalability, and compliance Red Team critique. |
 | `rollback-state` | `/rewind`, `/undo`, `/rollback` | Session Control | Reverts conversation state to the last valid checkpoint. |
 | `shape-text-sketch` | `/shape-text-sketch` | Media Generation | Calligram sketch generator constructing creatures from letterforms. |
+| `soc-playbook` | `/soc-playbook` | Cybersecurity | Live SOC alert triage, NIST SP 800-61 Rev. 3 scenario playbook authoring, and auditing with EU/Italy notification clocks. |
 | `state-checkpoint` | `/checkpoint`, `/compact` | Session Control | High-density 4-section context payload for resuming in a new chat. |
 | `storyboard-modern-corp` | `/storyboard-modern-corp` | Media Generation | 6-panel flat-vector corporate storyboard illustration generator. |
 | `super-analyst` | `/super-analyst` | Analysis & Data | 9-section strategic, financial, contrarian, and multi-horizon analysis. |

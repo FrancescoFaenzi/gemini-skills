@@ -20,7 +20,7 @@ gemini-skills/
 - **Invoke a skill:** Call by slash trigger (e.g., `/super-conclave <topic>`, `/red-team <proposal>`) or natural language.
 - **Built-in Man Page (`/help`):** Append `/help` to any supported skill (e.g., `/super-conclave /help`, `/find /help`, `/deep-truth /help`) to print a structured Unix-style reference card without executing the workflow.
 
-## Published Skills Catalog (46)
+## Published Skills Catalog (47)
 
 | Skill Name | Slash Trigger(s) | Category | Summary |
 | :--- | :--- | :--- | :--- |
@@ -33,6 +33,7 @@ gemini-skills/
 | `corporate-satire-writer` | `/corporate-satire-writer` | Content & Voice | Deadpan satirical corporate confession X threads, isolated-register replies, and visual briefs. |
 | `cybersecurity-problem` | `/cybersecurity-problem` | Cybersecurity | Diagnoses IT/OT/regulatory security problems with trade-off roadmaps. |
 | `data-to-story` | `/data-to-story` | Analysis & Data | Uncovers ranked anomalies, deep-dive narrative, and charts from tabular data. |
+| `debuzz-optimized` | `/debuzz-optimized` | Content & Voice | Strips corporate buzzwords, vendor hype, and euphemisms into flat declarative plain language across colleague, manager, and director tiers. |
 | `deep-truth-audit` | `/deep-truth` | Forensic Audit | 8-step epistemic, incentive, steel-man, and Bayesian truth audit. |
 | `diff` | `/diff` | Session Control | Semantic delta (`Added`, `Removed`, `Modified`) between artifact versions. |
 | `diorama-giant-hand-v2` | `/diorama-giant-hand-v2` | Media Generation | Interactive 4-beat 9:16 miniature diorama video prompt compiler. |

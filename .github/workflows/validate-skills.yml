@@ -1,4 +1,4 @@
-name: Validate Gemini Skills
+name: GEM-SKILL- Validate Gemini Skills
 
 on:
   push:

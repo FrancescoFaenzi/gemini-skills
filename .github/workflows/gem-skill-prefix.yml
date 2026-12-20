@@ -1,0 +1,53 @@
+name: GEM-SKILL- Enforce Title Prefix
+
+on:
+  issues:
+    types: [opened, edited]
+  pull_request:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  prefix-title:
+    runs-on: ubuntu-latest
+    # Skip fork PRs where GITHUB_TOKEN is read-only (avoids pull_request_target risk).
+    if: >-
+      github.event_name == 'issues' ||
+      github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - name: Ensure GEM-SKILL- prefix on issue or PR title
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+          ITEM_NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
+          ITEM_TITLE: ${{ github.event.issue.title || github.event.pull_request.title }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, subprocess, sys
+
+          prefix = "GEM-SKILL-"
+          title = os.environ.get("ITEM_TITLE", "")
+          event = os.environ["EVENT_NAME"]
+          repo = os.environ["REPO"]
+          number = os.environ["ITEM_NUMBER"]
+
+          if title.startswith(prefix):
+              print(f"OK: {event} #{number} already starts with {prefix!r}")
+              sys.exit(0)
+
+          new_title = f"{prefix} {title.lstrip()}" if title.strip() else prefix
+          endpoint = f"repos/{repo}/{'issues' if event == 'issues' else 'pulls'}/{number}"
+          payload = json.dumps({"title": new_title})
+
+          subprocess.run(
+              ["gh", "api", "-X", "PATCH", endpoint, "--input", "-"],
+              input=payload,
+              text=True,
+              check=True,
+          )
+          print(f"Updated {event} #{number} title to: {new_title}")
+          EOF

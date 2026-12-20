@@ -1,7 +1,7 @@
 ---
 name: Feature request
 about: Suggest an idea for this project
-title: ''
+title: 'GEM-SKILL- [FEAT] '
 labels: ''
 assignees: ''
 
